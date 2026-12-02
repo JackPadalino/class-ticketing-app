@@ -6,4 +6,13 @@
   .board {
     grid-template-columns: 1fr;
   }
+
+  /* No room for the characters; keep the bar's content clear of the zigzag band. */
+  .topbar-scene {
+    display: none;
+  }
+
+  .topbar {
+    padding-bottom: 28px;
+  }
 }

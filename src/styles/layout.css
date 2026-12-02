@@ -15,14 +15,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 32px 30px;
+  padding: 14px 32px 14px;
   background: linear-gradient(90deg, #141b25, #1f2a3a, #141b25);
   position: sticky;
   top: 0;
   z-index: 30;
 }
 
-/* A red-and-green zigzag band along the bottom of the bar. */
+/* A red-and-green zigzag band along the bottom of the bar; the characters stand on it. */
 .topbar::before {
   content: "";
   position: absolute;
@@ -46,6 +46,16 @@
   background: url("../assets/garland.svg") repeat-x left top / 64px 24px;
   image-rendering: pixelated;
   pointer-events: none;
+}
+
+/* The cast from the footer scene, in a different order, standing on the zigzag band. */
+.topbar-scene {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  margin: 0 24px;
+  background: url("../assets/topbar-scene.svg") repeat-x center bottom / 466px 48px;
+  image-rendering: pixelated;
 }
 
 .brand {

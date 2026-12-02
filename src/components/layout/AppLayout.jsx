@@ -1,7 +1,7 @@
 /**
  * Page chrome shared by every signed-in screen: scanlines overlay, falling pixel
- * snow, top bar (brand, notification bell, user menu) with a zigzag band and string lights along its
- * bottom edge, the routed page content (<Outlet />), and the footer.
+ * snow, top bar (brand, a row of pixel characters, notification bell, user menu) with a zigzag band
+ * and string lights along its bottom edge, the routed page content (<Outlet />), and the footer.
  *   - AppLayout: also subscribes to the user's notifications (useNotifications).
  *   - openNotification(n): what happens when a notification is clicked. Navigates
  *     to the ticket's board with { openTicketId, studentId } in router state so
@@ -45,6 +45,7 @@ export function AppLayout() {
         <button type="button" className="brand" onClick={() => navigate(base)}>
           🎄 AMS SWE WINTERLAND 🎁
         </button>
+        <div className="topbar-scene" aria-hidden="true" />
         <div className="topbar-right">
           <NotificationBell notifications={notifications} onSelectNotification={openNotification} />
           <UserMenu displayName={profile.displayName} email={user.email} isLead={isLead} onSignOut={logout} />

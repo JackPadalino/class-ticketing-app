@@ -99,14 +99,11 @@
   padding: 12px 14px;
   color: var(--text);
   box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
-  transition: transform 0.1s ease;
 }
 
 .ticket-card:hover {
   background: #fffdf6;
   border-color: var(--accent);
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
 }
 
 .ticket-card-top {

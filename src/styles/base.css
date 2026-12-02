@@ -144,15 +144,14 @@ button {
   color: #fff;
   font-size: 14px;
   font-weight: 700;
-  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.45);
   box-shadow: 2px 2px 0 #000;
 }
 
-button:hover:not(:disabled) {
+button:hover:where(:not(:disabled)) {
   background: linear-gradient(180deg, #63d9ae, #27a07b);
 }
 
-button:active:not(:disabled) {
+button:active:where(:not(:disabled)) {
   border-style: inset;
   box-shadow: none;
   transform: translate(1px, 1px);
@@ -161,20 +160,18 @@ button:active:not(:disabled) {
 button.secondary {
   background: linear-gradient(180deg, #fffaf0, var(--gray-bg));
   color: var(--text);
-  text-shadow: none;
 }
 
-button.secondary:hover:not(:disabled) {
+button.secondary:hover:where(:not(:disabled)) {
   background: linear-gradient(180deg, #fffaf0, #d6ccb0);
 }
 
 button.danger {
   background: linear-gradient(180deg, #e2685a, var(--red));
   color: #fff;
-  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
 }
 
-button.danger:hover:not(:disabled) {
+button.danger:hover:where(:not(:disabled)) {
   background: linear-gradient(180deg, #ea8478, #8a1f36);
 }
 

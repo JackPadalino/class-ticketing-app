@@ -15,7 +15,6 @@
   border: 2px outset var(--ice);
   background: linear-gradient(135deg, #f0c040, #c8433a);
   color: #fff;
-  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.02em;

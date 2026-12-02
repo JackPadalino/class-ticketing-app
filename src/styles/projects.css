@@ -17,7 +17,6 @@
   padding: 20px;
   color: var(--text);
   box-shadow: 5px 5px 0 #000;
-  transition: transform 0.15s ease;
 }
 
 .project-card:has(.project-card-main:hover) {

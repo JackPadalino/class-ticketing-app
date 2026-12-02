@@ -62,7 +62,7 @@ export function StudentDashboard() {
       </header>
 
       {loading ? (
-        <p className="loading">Incoming tickets...</p>
+        <p className="loading">Loading tickets...</p>
       ) : (
         <TicketBoard
           tickets={phaseTickets}

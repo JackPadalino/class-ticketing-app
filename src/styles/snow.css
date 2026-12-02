@@ -1,0 +1,72 @@
+/*
+   Decoration: snow piled on top of things. Each drift is a pixel-art tile (see
+   src/assets/snow-*.svg, drawn at 2px per art pixel) laid along the top edge of a
+   board column, ticket card, project card, dashboard section and the login card.
+   Imported last so it sits over the component styles. Drifts are click-through.
+*/
+
+.board-column,
+.ticket-card,
+.project-card,
+.dashboard-section,
+.login-card {
+  position: relative;
+}
+
+.board-column::before,
+.ticket-card::before,
+.project-card::before,
+.dashboard-section::before,
+.login-card::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: -11px;
+  height: 14px;
+  background: url("../assets/snow-normal.svg") repeat-x center bottom / 40px 14px;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* Cards: the depth of the drift varies from card to card. */
+.ticket-card:nth-child(3n + 1)::before {
+  top: -7px;
+  height: 10px;
+  background-image: url("../assets/snow-shallow.svg");
+  background-size: 40px 10px;
+}
+
+.ticket-card:nth-child(3n)::before {
+  top: -15px;
+  height: 18px;
+  background-image: url("../assets/snow-deep.svg");
+  background-size: 40px 18px;
+}
+
+/* The later columns (done / closed) are buried deeper. */
+.board-column:nth-child(n + 4)::before,
+.login-card::before {
+  top: -15px;
+  height: 18px;
+  background-image: url("../assets/snow-deep.svg");
+  background-size: 40px 18px;
+}
+
+.board-column:nth-child(n + 4) .ticket-card::before {
+  top: -15px;
+  height: 18px;
+  background-image: url("../assets/snow-deep.svg");
+  background-size: 40px 18px;
+}
+
+/* Overdue tickets are too hot to hold snow: theirs has melted. */
+.ticket-card:has(.ticket-due-date.overdue)::before {
+  display: none;
+}
+
+/* Closed tickets are frozen solid. */
+.board-column:nth-child(5) .ticket-card {
+  background: #dcecf8;
+  border-color: #7a93ab;
+}

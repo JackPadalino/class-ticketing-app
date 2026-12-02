@@ -72,7 +72,7 @@ src/
   utils/linkify.jsx          turns URLs in text into links
   components/
     layout/                  AppLayout (top bar, ticker, footer), UserMenu
-    effects/                 DungeonFloaters (pixel-art dice, torch flames and sprites)
+    effects/                 SnowFloaters (pixel-art snowfall and winter sprites)
   features/
     auth/                    AuthContext, Login
     projects/                ProjectsList, ProjectModal, useProjects, projectActions

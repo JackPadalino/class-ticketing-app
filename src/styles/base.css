@@ -1,28 +1,29 @@
 /*
-   Global foundation: color variables (:root), keyframe animations, the dungeon
-   brick-wall page background, base styles for buttons/inputs/labels, .blink, the
-   pixel dice and torch-flame layer (.dungeon-floaters) and the reduced-motion
-   overrides.
+   Global foundation: color variables (:root), keyframe animations, the winter-night
+   page background (stars, plus a pixel pine forest and cabin along the bottom edge),
+   base styles for buttons/inputs/labels, .blink, the falling snow layer
+   (.snow-floaters) and the reduced-motion overrides.
 */
 
 :root {
-  --bg: #14110f;
-  --card: #f1e2bd;
-  --border: #6b3fa0;
-  --text: #24160c;
-  --muted: #6a4f33;
-  --accent: #6b3fa0;
-  --accent-dark: #3f1f6b;
-  --green: #2f7a3a;
-  --green-bg: #d3e8c0;
-  --amber: #a8700e;
-  --amber-bg: #f5dc9a;
-  --blue: #2f5f9e;
-  --blue-bg: #cfe0f3;
-  --red: #a82a1c;
-  --red-bg: #f3c9b8;
-  --gray-bg: #e6d2a4;
-  --gold: #f2c14e;
+  --bg: #0b1a2e;
+  --card: #eaf4fb;
+  --border: #3d7fb5;
+  --text: #14263a;
+  --muted: #4d6a85;
+  --accent: #3d7fb5;
+  --accent-dark: #1b4670;
+  --green: #2a7d5b;
+  --green-bg: #d2ece0;
+  --amber: #b0701a;
+  --amber-bg: #f6e3b8;
+  --blue: #2f6fa3;
+  --blue-bg: #d5e8f6;
+  --red: #b3324a;
+  --red-bg: #f5ccd5;
+  --gray-bg: #d3e4f0;
+  --ice: #d9f0ff;
+  --snow: #ffffff;
 }
 
 @keyframes blink {
@@ -30,49 +31,31 @@
   50%, 100% { opacity: 0; }
 }
 
-@keyframes marquee-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+@keyframes ice-shimmer {
+  0% { color: #ffffff; }
+  25% { color: #bfe6ff; }
+  50% { color: #9fd0f5; }
+  75% { color: #d8ccff; }
+  100% { color: #ffffff; }
 }
 
-@keyframes gold-shimmer {
-  0% { color: #f2c14e; }
-  25% { color: #f08a3a; }
-  50% { color: #efe6cf; }
-  75% { color: #b99cf0; }
-  100% { color: #f2c14e; }
+@keyframes snow-fall {
+  0% { transform: translate(0, -40px); opacity: 0; }
+  6% { opacity: 0.95; }
+  25% { transform: translate(18px, 24vh); }
+  50% { transform: translate(-16px, 52vh); }
+  75% { transform: translate(14px, 80vh); }
+  100% { transform: translate(-4px, 112vh); opacity: 0.9; }
 }
 
-@keyframes die-fall {
-  0% { transform: translate(0, -80px); opacity: 0; }
-  6% { opacity: 0.9; }
-  20% { transform: translate(30px, 22vh); }
-  40% { transform: translate(-24px, 44vh); }
-  60% { transform: translate(30px, 66vh); }
-  80% { transform: translate(-24px, 88vh); opacity: 0.9; }
-  100% { transform: translate(8px, 112vh); opacity: 0; }
-}
-
-@keyframes ember-rise {
-  0% { transform: translate(0, 0) scale(0.8); opacity: 0; }
-  10% { opacity: 0.9; }
-  50% { transform: translate(18px, -55vh) scale(1); }
-  100% { transform: translate(-12px, -115vh) scale(0.6); opacity: 0; }
-}
-
-@keyframes die-spin {
+@keyframes flake-spin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
 
-@keyframes wing-flap {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
-}
-
 @keyframes sprite-bob {
-  0%, 100% { transform: translateX(-4px); }
-  50% { transform: translateX(4px); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
 }
 
 @keyframes sprite-pop {
@@ -84,7 +67,7 @@
   box-sizing: border-box;
 }
 
-.dungeon-floaters {
+.snow-floaters {
   position: fixed;
   inset: 0;
   z-index: -1;
@@ -92,57 +75,52 @@
   overflow: hidden;
 }
 
-.dungeon-floaters span {
+.snow-floaters span {
   position: absolute;
+  top: 0;
   line-height: 0;
-  animation: die-fall linear infinite;
+  animation: snow-fall linear infinite;
 }
 
-.dungeon-floaters span.flame {
-  top: 100%;
-  animation-name: ember-rise;
+.snow-floaters span.flake svg {
+  animation: flake-spin 24s steps(12) infinite;
 }
 
-.dungeon-floaters span.die svg {
-  animation: die-spin 16s steps(12) infinite;
-}
-
-.dungeon-floaters span.die.reverse svg,
-.dungeon-floaters span.sword.reverse svg {
+.snow-floaters span.flake.reverse svg {
   animation-direction: reverse;
 }
 
-.dungeon-floaters span.sword svg {
-  animation: die-spin 22s steps(16) infinite;
-}
-
-/* Dragons beat their wings: a two-step hop on top of the slow fall. */
-.dungeon-floaters span.dragon svg {
-  animation: wing-flap 0.9s steps(2, end) infinite;
-}
-
-body:has(.projects-page) .dungeon-floaters {
-  display: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .dungeon-floaters { display: none; }
-  .marquee-sprite, .login-sprites span, .footer-sprite, .board-column h2::before { animation: none !important; }
+  .snow-floaters { display: none; }
+  .login-sprites span, .board-column h2::before { animation: none !important; }
 }
 
-/* Dungeon wall: a pixel brick tile (inline SVG) under warm torchlight glows
-   in the corners. */
+/* Winter night: a starfield over a deep-blue sky with faint aurora glows, and a
+   pixel pine forest, snow bank and cabin fixed along the bottom of the window. */
 body {
   margin: 0;
-  background-color: #2a2420;
-  background-image: radial-gradient(ellipse at 0% 100%, rgba(255, 140, 40, 0.28), transparent 45%),
-    radial-gradient(ellipse at 100% 100%, rgba(255, 140, 40, 0.22), transparent 45%),
-    radial-gradient(ellipse at 50% 0%, rgba(0, 0, 0, 0.55), transparent 70%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' shape-rendering='crispEdges'%3E%3Crect width='64' height='32' fill='%232a2420'/%3E%3Crect x='2' y='2' width='28' height='12' fill='%23332c26'/%3E%3Crect x='34' y='2' width='28' height='12' fill='%232e2722'/%3E%3Crect x='18' y='18' width='28' height='12' fill='%23312a24'/%3E%3Crect x='50' y='18' width='14' height='12' fill='%232d2621'/%3E%3Crect x='0' y='18' width='14' height='12' fill='%232d2621'/%3E%3Crect x='2' y='2' width='28' height='2' fill='%233b332c'/%3E%3Crect x='34' y='2' width='28' height='2' fill='%233b332c'/%3E%3Crect x='18' y='18' width='28' height='2' fill='%233b332c'/%3E%3Crect y='0' width='64' height='2' fill='%231a1613'/%3E%3Crect y='16' width='64' height='2' fill='%231a1613'/%3E%3Crect x='0' width='2' height='16' fill='%231a1613'/%3E%3Crect x='32' width='2' height='16' fill='%231a1613'/%3E%3Crect x='16' y='16' width='2' height='16' fill='%231a1613'/%3E%3Crect x='48' y='16' width='2' height='16' fill='%231a1613'/%3E%3C/svg%3E");
-  background-size: 100% 100%, 100% 100%, 100% 100%, 64px 32px;
-  background-attachment: fixed, fixed, fixed, scroll;
+  background-color: #0b1a2e;
+  background-image: url("../assets/stars.svg"),
+    radial-gradient(ellipse at 18% 0%, rgba(90, 230, 190, 0.22), transparent 50%),
+    radial-gradient(ellipse at 88% 4%, rgba(150, 130, 255, 0.2), transparent 45%),
+    linear-gradient(180deg, #07121f 0%, #0f2a47 55%, #1f4f7a 100%);
+  background-size: 288px 288px, 100% 100%, 100% 100%, 100% 100%;
+  background-attachment: fixed;
   color: var(--text);
   font-family: "Times New Roman", Times, serif;
+  image-rendering: pixelated;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 126px;
+  z-index: -2;
+  pointer-events: none;
+  background: url("../assets/skyline.svg") repeat-x left bottom / 600px 126px;
   image-rendering: pixelated;
 }
 
@@ -155,19 +133,19 @@ body {
 button {
   font-family: inherit;
   cursor: pointer;
-  border: 3px outset #c9a24f;
+  border: 3px outset #7fb0d6;
   border-radius: 0;
   padding: 8px 14px;
-  background: linear-gradient(180deg, #ffe9a8, #d9a22b);
-  color: #000;
+  background: linear-gradient(180deg, #f2faff, #8cc3ea);
+  color: #0f2a44;
   font-size: 14px;
   font-weight: 700;
-  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.6);
   box-shadow: 2px 2px 0 #000;
 }
 
 button:hover:not(:disabled) {
-  background: linear-gradient(180deg, #fff3c9, #f0c24a);
+  background: linear-gradient(180deg, #ffffff, #aad7f6);
 }
 
 button:active:not(:disabled) {
@@ -177,23 +155,23 @@ button:active:not(:disabled) {
 }
 
 button.secondary {
-  background: linear-gradient(180deg, #fff6df, var(--gray-bg));
+  background: linear-gradient(180deg, #ffffff, var(--gray-bg));
   color: var(--text);
   text-shadow: none;
 }
 
 button.secondary:hover:not(:disabled) {
-  background: linear-gradient(180deg, #fff6df, #dcc690);
+  background: linear-gradient(180deg, #ffffff, #bcd8ec);
 }
 
 button.danger {
-  background: linear-gradient(180deg, #d9704f, var(--red));
+  background: linear-gradient(180deg, #e0708a, var(--red));
   color: #fff;
   text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
 }
 
 button.danger:hover:not(:disabled) {
-  background: linear-gradient(180deg, #e68a6b, #7e2210);
+  background: linear-gradient(180deg, #ea8aa0, #8a1f36);
 }
 
 button:disabled {
@@ -208,9 +186,9 @@ select {
   font-family: inherit;
   font-size: 14px;
   padding: 8px 10px;
-  border: 2px inset #8a6a3f;
+  border: 2px inset #6c8fae;
   border-radius: 0;
-  background: #fff8e6;
+  background: #f7fbff;
   color: var(--text);
 }
 

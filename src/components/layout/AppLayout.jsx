@@ -1,7 +1,7 @@
 /**
- * Page chrome shared by every signed-in screen: scanlines overlay, pixel
- * dice and torch flames, scrolling ticker, top bar (brand, notification bell, user menu),
- * the routed page content (<Outlet />), and the footer.
+ * Page chrome shared by every signed-in screen: scanlines overlay, falling pixel
+ * snow, top bar (brand, notification bell, user menu) with icicles along its
+ * bottom edge, the routed page content (<Outlet />), and the footer.
  *   - AppLayout: also subscribes to the user's notifications (useNotifications).
  *   - openNotification(n): what happens when a notification is clicked. Navigates
  *     to the ticket's board with { openTicketId, studentId } in router state so
@@ -17,7 +17,7 @@ import { useAuth } from "../../features/auth/AuthContext";
 import { useNotifications } from "../../features/notifications/useNotifications";
 import { NotificationBell } from "../../features/notifications/NotificationBell";
 import { UserMenu } from "./UserMenu";
-import { DungeonFloaters, PixelD20, PixelSword, PixelShield } from "../effects/DungeonFloaters";
+import { SnowFloaters } from "../effects/SnowFloaters";
 
 export function AppLayout() {
   const { user, profile, logout } = useAuth();
@@ -40,21 +40,10 @@ export function AppLayout() {
   return (
     <div className="app-shell">
       <div className="scanlines" aria-hidden="true" />
-      <DungeonFloaters />
-      <div className="marquee-bar" aria-hidden="true">
-        <span className="marquee-sprite"><PixelD20 tone="ruby" size={26} /></span>
-        <div className="marquee-viewport">
-          <div className="marquee-track">
-            🎲 ROLL FOR INITIATIVE 🎲 THE QUEST BOARD AWAITS 🎲 WELCOME TO THE AMS SWE GUILD 🎲 ACCEPT A QUEST TO CONTINUE 🎲 NATURAL 20
-            🎲 ROLL FOR INITIATIVE 🎲 THE QUEST BOARD AWAITS 🎲 WELCOME TO THE AMS SWE GUILD 🎲 ACCEPT A QUEST TO CONTINUE 🎲 NATURAL 20
-          </div>
-        </div>
-        <span className="marquee-sprite"><PixelShield size={26} /></span>
-        <span className="marquee-sprite"><PixelSword size={18} /></span>
-      </div>
+      <SnowFloaters />
       <nav className="topbar">
         <button type="button" className="brand" onClick={() => navigate(base)}>
-          🐉 AMS SWE GUILD 🎲
+          ❄️ AMS SWE WINTERLAND ⛄
         </button>
         <div className="topbar-right">
           <NotificationBell notifications={notifications} onSelectNotification={openNotification} />
@@ -64,13 +53,10 @@ export function AppLayout() {
       <div className="app-content">
         <Outlet />
       </div>
-      <footer className="retro-footer">
-        <span className="footer-sprite">⚔️⚔️⚔️⚔️⚔️</span>
-        <span className="blink">ROLL D20</span>
-        <span className="retro-footer-sep">•</span>
-        <span className="hit-counter" title="totally real experience points">
-          XP {"0" + "0" + "0" + "1" + "3" + "3" + "7" + "0"}
-        </span>
+      <footer className="site-footer">
+        <span className="footer-flakes">❄ ❄ ❄</span>
+        <span>AMS SWE 2026-2027</span>
+        <span className="footer-flakes">❄ ❄ ❄</span>
       </footer>
     </div>
   );

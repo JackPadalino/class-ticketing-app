@@ -10,10 +10,11 @@
   gap: 16px;
   align-items: stretch;
   flex: 1;
+  margin-top: 16px;
 }
 
 .board-column {
-  background: var(--gray-bg);
+  background: #16324f;
   border: 3px ridge var(--accent);
   border-radius: 0;
   padding: 14px;
@@ -25,11 +26,11 @@
 }
 
 .board-column:nth-child(2) {
-  border-color: var(--amber);
+  border-color: #6d6bd6;
 }
 
 .board-column:nth-child(3) {
-  border-color: #c0602a;
+  border-color: var(--amber);
 }
 
 .board-column:nth-child(4) {
@@ -37,7 +38,7 @@
 }
 
 .board-column:nth-child(5) {
-  border-color: var(--muted);
+  border-color: #7a93ab;
 }
 
 .board-column h2::before {
@@ -46,17 +47,17 @@
   animation: sprite-pop 1.8s ease-in-out infinite;
 }
 
-.board-column:nth-child(1) h2::before { content: "📜"; }
-.board-column:nth-child(2) h2::before { content: "⚔️"; animation-delay: -0.5s; }
-.board-column:nth-child(3) h2::before { content: "🔮"; animation-delay: -1s; }
-.board-column:nth-child(4) h2::before { content: "🏆"; animation-delay: -1.4s; }
-.board-column:nth-child(5) h2::before { content: "🔒"; animation-delay: -1.8s; }
+.board-column:nth-child(1) h2::before { content: "❄️"; }
+.board-column:nth-child(2) h2::before { content: "⛄"; animation-delay: -0.5s; }
+.board-column:nth-child(3) h2::before { content: "🎁"; animation-delay: -1s; }
+.board-column:nth-child(4) h2::before { content: "🎄"; animation-delay: -1.4s; }
+.board-column:nth-child(5) h2::before { content: "🧊"; animation-delay: -1.8s; }
 
 .board-column h2 {
   font-family: "Press Start 2P", monospace;
   font-size: 11px;
   letter-spacing: 0.02em;
-  color: var(--text);
+  color: var(--ice);
   margin: 4px 6px 12px;
   display: flex;
   align-items: center;
@@ -65,7 +66,8 @@
 }
 
 .column-count {
-  background: #fff8e6;
+  background: #f7fbff;
+  color: var(--text);
   border: 2px solid var(--text);
   border-radius: 999px;
   padding: 1px 8px;
@@ -76,11 +78,12 @@
 .column-tickets {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 20px;
+  padding-top: 14px;
 }
 
 .column-empty {
-  color: var(--muted);
+  color: #b8d4ea;
   font-size: 13px;
   padding: 8px;
   font-weight: 700;
@@ -100,7 +103,7 @@
 }
 
 .ticket-card:hover {
-  background: #fbefd0;
+  background: #f7fcff;
   border-color: var(--accent);
   transform: translate(-1px, -1px);
   box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);

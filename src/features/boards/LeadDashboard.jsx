@@ -87,7 +87,7 @@ export function LeadDashboard() {
       <h2 className="board-scope">{boardScopeLabel}</h2>
 
       {loading ? (
-        <p className="loading">Incoming tickets...</p>
+        <p className="loading">Loading tickets...</p>
       ) : (
         <TicketBoard
           tickets={visibleTickets}

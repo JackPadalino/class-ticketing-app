@@ -1,5 +1,5 @@
 /*
-   App shell: top bar with its icicle fringe, brand, footer with a snow drift on top,
+   App shell: top bar with a zigzag border and string lights, brand, the pinned footer bar,
    the scanline overlay, and the login page's sprite row and tagline.
 */
 
@@ -15,23 +15,35 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 32px;
-  background: linear-gradient(90deg, #07121f, #12355a, #07121f);
-  border-bottom: 3px solid #bcd8ec;
+  padding: 14px 32px 30px;
+  background: linear-gradient(90deg, #141b25, #1f2a3a, #141b25);
   position: sticky;
   top: 0;
   z-index: 30;
 }
 
-/* Icicles hang from the bottom edge of the bar. */
+/* A red-and-green zigzag band along the bottom of the bar. */
+.topbar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  background: url("../assets/zigzag.svg") repeat-x left bottom / 16px 14px;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* A string of colored lights hangs below it. */
 .topbar::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(100% + 3px);
-  height: 27px;
-  background: url("../assets/icicles.svg") repeat-x left top / 72px 27px;
+  top: 100%;
+  height: 24px;
+  background: url("../assets/garland.svg") repeat-x left top / 64px 24px;
   image-rendering: pixelated;
   pointer-events: none;
 }
@@ -40,12 +52,12 @@
   background: transparent;
   border: none;
   box-shadow: none;
-  color: var(--ice);
+  color: var(--gold);
   font-family: "Press Start 2P", monospace;
   font-weight: 400;
   font-size: 12px;
   padding: 0;
-  text-shadow: 0 0 8px rgba(130, 200, 255, 0.8), 0 0 2px #000;
+  text-shadow: 2px 2px 0 #8f2a24, 0 0 2px #000;
 }
 
 .brand:hover:not(:disabled) {
@@ -59,40 +71,30 @@
   gap: 10px;
 }
 
+/* A slim bar pinned to the bottom of the window; the pixel scene stands on top of it. */
 .site-footer {
-  position: relative;
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
   margin-top: auto;
-  background: #0a1a2e;
+  height: 44px;
+  background: #141b25;
   color: var(--ice);
   font-family: "Press Start 2P", monospace;
   font-size: 9px;
-  padding: 16px 20px 14px;
+  padding: 0 20px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 14px;
-  flex-wrap: wrap;
-  border-top: 3px solid #bcd8ec;
+  overflow: hidden;
   text-align: center;
-}
-
-/* A drift of snow along the footer's top edge. */
-.site-footer::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -13px;
-  height: 14px;
-  background: url("../assets/snow-normal.svg") repeat-x left bottom / 40px 14px;
-  image-rendering: pixelated;
-  pointer-events: none;
 }
 
 .footer-flakes {
   font-family: "Times New Roman", Times, serif;
   font-size: 13px;
-  color: #8cc3ea;
+  color: var(--gold);
   letter-spacing: 2px;
 }
 

@@ -34,11 +34,11 @@
 }
 
 .login-card h1::before {
-  content: "❄️ ";
+  content: "🎄 ";
 }
 
 .login-card h1::after {
-  content: " ⛄";
+  content: " 🎁";
 }
 
 .login-error {
@@ -51,7 +51,7 @@
 .loading {
   padding: 40px;
   text-align: center;
-  color: #dff0fb;
+  color: var(--ice);
   text-shadow: 2px 2px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
   font-weight: 700;
 }

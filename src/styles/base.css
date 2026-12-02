@@ -6,14 +6,14 @@
 */
 
 :root {
-  --bg: #0b1a2e;
-  --card: #eaf4fb;
-  --border: #3d7fb5;
-  --text: #14263a;
-  --muted: #4d6a85;
-  --accent: #3d7fb5;
-  --accent-dark: #1b4670;
-  --green: #2a7d5b;
+  --bg: #1b2431;
+  --card: #f5f0e1;
+  --border: #c8433a;
+  --text: #1f2530;
+  --muted: #5b6472;
+  --accent: #c8433a;
+  --accent-dark: #8f2a24;
+  --green: #1f8f6e;
   --green-bg: #d2ece0;
   --amber: #b0701a;
   --amber-bg: #f6e3b8;
@@ -21,8 +21,9 @@
   --blue-bg: #d5e8f6;
   --red: #b3324a;
   --red-bg: #f5ccd5;
-  --gray-bg: #d3e4f0;
-  --ice: #d9f0ff;
+  --gray-bg: #e6dfca;
+  --ice: #f4ecd8;
+  --gold: #f0c040;
   --snow: #ffffff;
 }
 
@@ -32,11 +33,11 @@
 }
 
 @keyframes ice-shimmer {
-  0% { color: #ffffff; }
-  25% { color: #bfe6ff; }
-  50% { color: #9fd0f5; }
-  75% { color: #d8ccff; }
-  100% { color: #ffffff; }
+  0% { color: #ff7a66; }
+  25% { color: #ffffff; }
+  50% { color: #4fd6a4; }
+  75% { color: #f0c040; }
+  100% { color: #ff7a66; }
 }
 
 @keyframes snow-fall {
@@ -95,16 +96,14 @@
   .login-sprites span, .board-column h2::before { animation: none !important; }
 }
 
-/* Winter night: a starfield over a deep-blue sky with faint aurora glows, and a
-   pixel pine forest, snow bank and cabin fixed along the bottom of the window. */
+/* Winter night: charcoal-navy sky with white snow specks, and a row of Christmas
+   pixel sprites (tree, presents, Santa, elf, snowman, reindeer, chimney) standing
+   on a zigzag floor fixed along the bottom of the window. */
 body {
   margin: 0;
-  background-color: #0b1a2e;
-  background-image: url("../assets/stars.svg"),
-    radial-gradient(ellipse at 18% 0%, rgba(90, 230, 190, 0.22), transparent 50%),
-    radial-gradient(ellipse at 88% 4%, rgba(150, 130, 255, 0.2), transparent 45%),
-    linear-gradient(180deg, #07121f 0%, #0f2a47 55%, #1f4f7a 100%);
-  background-size: 288px 288px, 100% 100%, 100% 100%, 100% 100%;
+  background-color: #1b2431;
+  background-image: url("../assets/stars.svg"), linear-gradient(180deg, #1f2937 0%, #1b2431 60%, #141c27 100%);
+  background-size: 288px 288px, 100% 100%;
   background-attachment: fixed;
   color: var(--text);
   font-family: "Times New Roman", Times, serif;
@@ -117,11 +116,16 @@ body::after {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 126px;
+  height: 168px;
   z-index: -2;
   pointer-events: none;
-  background: url("../assets/skyline.svg") repeat-x left bottom / 600px 126px;
+  background: url("../assets/scene.svg") repeat-x left bottom / 960px 168px;
   image-rendering: pixelated;
+}
+
+/* Signed-in pages have a 44px footer bar; the scene stands on top of it. */
+body:has(.site-footer)::after {
+  bottom: 44px;
 }
 
 .blink {
@@ -133,19 +137,19 @@ body::after {
 button {
   font-family: inherit;
   cursor: pointer;
-  border: 3px outset #7fb0d6;
+  border: 3px outset #2a9a76;
   border-radius: 0;
   padding: 8px 14px;
-  background: linear-gradient(180deg, #f2faff, #8cc3ea);
-  color: #0f2a44;
+  background: linear-gradient(180deg, #4cc79c, #1f8f6e);
+  color: #fff;
   font-size: 14px;
   font-weight: 700;
-  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.6);
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.45);
   box-shadow: 2px 2px 0 #000;
 }
 
 button:hover:not(:disabled) {
-  background: linear-gradient(180deg, #ffffff, #aad7f6);
+  background: linear-gradient(180deg, #63d9ae, #27a07b);
 }
 
 button:active:not(:disabled) {
@@ -155,23 +159,23 @@ button:active:not(:disabled) {
 }
 
 button.secondary {
-  background: linear-gradient(180deg, #ffffff, var(--gray-bg));
+  background: linear-gradient(180deg, #fffaf0, var(--gray-bg));
   color: var(--text);
   text-shadow: none;
 }
 
 button.secondary:hover:not(:disabled) {
-  background: linear-gradient(180deg, #ffffff, #bcd8ec);
+  background: linear-gradient(180deg, #fffaf0, #d6ccb0);
 }
 
 button.danger {
-  background: linear-gradient(180deg, #e0708a, var(--red));
+  background: linear-gradient(180deg, #e2685a, var(--red));
   color: #fff;
   text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
 }
 
 button.danger:hover:not(:disabled) {
-  background: linear-gradient(180deg, #ea8aa0, #8a1f36);
+  background: linear-gradient(180deg, #ea8478, #8a1f36);
 }
 
 button:disabled {
@@ -186,9 +190,9 @@ select {
   font-family: inherit;
   font-size: 14px;
   padding: 8px 10px;
-  border: 2px inset #6c8fae;
+  border: 2px inset #8c8068;
   border-radius: 0;
-  background: #f7fbff;
+  background: #fffaf0;
   color: var(--text);
 }
 

@@ -12,7 +12,7 @@
 
 import { useState } from "react";
 import { useAuth } from "./AuthContext";
-import { SnowFloaters, PixelSnowflake, PixelSnowman, PixelPine } from "../../components/effects/SnowFloaters";
+import { SnowFloaters, PixelGift, PixelSnowman, PixelTree } from "../../components/effects/SnowFloaters";
 
 const EMAIL_DOMAIN = "amsbronx.org";
 
@@ -51,10 +51,10 @@ export function Login() {
 
       <form className="login-card" onSubmit={submit}>
         <div className="login-sprites" aria-hidden="true">
-          <span><PixelSnowflake tone="blue" size={30} /></span>
+          <span><PixelGift tone={0} size={30} /></span>
           <span><PixelSnowman size={40} /></span>
-          <span><PixelPine size={36} /></span>
-          <span><PixelSnowflake tone="blue" size={30} /></span>
+          <span><PixelTree size={44} /></span>
+          <span><PixelGift tone={1} size={30} /></span>
         </div>
         <h1>AMS SWE WINTERLAND</h1>
         <p className="login-tagline">SIGN IN TO YOUR BOARD</p>

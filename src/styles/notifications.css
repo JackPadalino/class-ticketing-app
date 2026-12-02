@@ -9,7 +9,7 @@
 
 .bell-toggle {
   background: var(--gray-bg);
-  border: 2px outset #7fb0d6;
+  border: 2px outset #d9a82e;
   box-shadow: none;
   color: var(--text);
   position: relative;

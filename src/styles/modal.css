@@ -8,7 +8,7 @@
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(5, 15, 30, 0.8);
+  background: rgba(10, 14, 22, 0.82);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -42,7 +42,7 @@
   right: 14px;
   z-index: 5;
   background: var(--red);
-  border: 2px outset #e0708a;
+  border: 2px outset #e2685a;
   box-shadow: none;
   color: white;
   font-weight: 700;
@@ -184,10 +184,10 @@
 
 /* ---- "who can see this ticket" picker (student New ticket form) ---- */
 .visibility-picker {
-  border: 2px inset #6c8fae;
+  border: 2px inset #8c8068;
   margin: 0 0 12px;
   padding: 8px 10px;
-  background: #f7fbff;
+  background: #fffaf0;
 }
 
 .visibility-picker legend {

@@ -1,6 +1,6 @@
 /**
  * Page chrome shared by every signed-in screen: scanlines overlay, falling pixel
- * snow, top bar (brand, notification bell, user menu) with icicles along its
+ * snow, top bar (brand, notification bell, user menu) with a zigzag band and string lights along its
  * bottom edge, the routed page content (<Outlet />), and the footer.
  *   - AppLayout: also subscribes to the user's notifications (useNotifications).
  *   - openNotification(n): what happens when a notification is clicked. Navigates
@@ -43,7 +43,7 @@ export function AppLayout() {
       <SnowFloaters />
       <nav className="topbar">
         <button type="button" className="brand" onClick={() => navigate(base)}>
-          ❄️ AMS SWE WINTERLAND ⛄
+          🎄 AMS SWE WINTERLAND 🎁
         </button>
         <div className="topbar-right">
           <NotificationBell notifications={notifications} onSelectNotification={openNotification} />

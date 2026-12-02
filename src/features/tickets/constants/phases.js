@@ -23,15 +23,15 @@ export const PHASES = [
     number: 1,
     label: "Planning & Architecture",
     lines: ["Planning &", "Architecture"],
-    color: "#c2415a",
-    emoji: "🧭",
+    color: "#d9503f",
+    emoji: "🎅",
   },
   {
     key: "design",
     number: 2,
     label: "UI/UX Design",
     lines: ["UI/UX", "Design"],
-    color: "#6d6bd6",
+    color: "#e0a925",
     emoji: "⛄",
   },
   {
@@ -39,7 +39,7 @@ export const PHASES = [
     number: 3,
     label: "Development",
     lines: ["Development"],
-    color: "#2a8a6a",
+    color: "#1f8f6e",
     emoji: "🎄",
   },
   {

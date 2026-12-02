@@ -166,11 +166,11 @@ button {
   box-shadow: 2px 2px 0 #000;
 }
 
-button:hover {
+button:hover:not(:disabled) {
   background: linear-gradient(180deg, #fff3c9, #f0c24a);
 }
 
-button:active {
+button:active:not(:disabled) {
   border-style: inset;
   box-shadow: none;
   transform: translate(1px, 1px);
@@ -182,7 +182,7 @@ button.secondary {
   text-shadow: none;
 }
 
-button.secondary:hover {
+button.secondary:hover:not(:disabled) {
   background: linear-gradient(180deg, #fff6df, #dcc690);
 }
 
@@ -192,7 +192,7 @@ button.danger {
   text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
 }
 
-button.danger:hover {
+button.danger:hover:not(:disabled) {
   background: linear-gradient(180deg, #e68a6b, #7e2210);
 }
 

@@ -3,8 +3,8 @@
  * edit a ticket they created (pass `ticket`). Every field is required.
  *   Lead:    also picks the project and can assign to one student or "All students"
  *            (a separate copy on every student's board).
- *   Student: creates in the project they have open and assigns to themselves or a
- *            classmate.
+ *   Student: creates in the project they have open and must choose who to assign it to
+ *            (themselves or a classmate); it starts unassigned.
  * Both can choose which other students can see the ticket (hidden for "All
  * students", where each copy already goes to its own student). The assignee and,
  * for a student, the creator can always see it, and the lead sees every ticket.
@@ -43,7 +43,7 @@ export function TicketFormModal({
   const editing = Boolean(ticket);
   const [projectId, setProjectId] = useState(ticket?.projectId || defaultProjectId || projects[0]?.id || "");
   const [target, setTarget] = useState(
-    ticket?.assignedTo || defaultTarget || (isLead ? ALL_STUDENTS : currentUser.uid)
+    ticket?.assignedTo || defaultTarget || (isLead ? ALL_STUDENTS : "")
   );
   const [title, setTitle] = useState(ticket?.title || "");
   const [description, setDescription] = useState(ticket?.description || "");
@@ -209,7 +209,12 @@ export function TicketFormModal({
 
         <label>
           Assign to
-          <select value={target} onChange={(e) => setTarget(e.target.value)}>
+          <select value={target} required onChange={(e) => setTarget(e.target.value)}>
+            {!isLead && !editing && (
+              <option value="" disabled>
+                Choose a student...
+              </option>
+            )}
             {isLead && <option value={ALL_STUDENTS}>All students</option>}
             {students.map((s) => (
               <option key={s.id} value={s.id}>

@@ -164,6 +164,31 @@ export function TicketFormModal({
           </select>
         </label>
 
+        <label>
+          Assign to
+          <select value={target} required onChange={(e) => setTarget(e.target.value)}>
+            {!isLead && !editing && (
+              <option value="" disabled>
+                Choose a student...
+              </option>
+            )}
+            {isLead && <option value={ALL_STUDENTS}>All students</option>}
+            {students.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.id === currentUser.uid ? `${nameOf(s)} (me)` : nameOf(s)}
+              </option>
+            ))}
+          </select>
+        </label>
+        {forEveryone && (
+          <p className="hint">This creates a separate copy of this ticket on every student's board.</p>
+        )}
+
+        <label>
+          Due date
+          <input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} required />
+        </label>
+
         {!forEveryone && (
           <fieldset className="visibility-picker">
             <legend>Who can see this ticket</legend>
@@ -206,31 +231,6 @@ export function TicketFormModal({
             )}
           </fieldset>
         )}
-
-        <label>
-          Assign to
-          <select value={target} required onChange={(e) => setTarget(e.target.value)}>
-            {!isLead && !editing && (
-              <option value="" disabled>
-                Choose a student...
-              </option>
-            )}
-            {isLead && <option value={ALL_STUDENTS}>All students</option>}
-            {students.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.id === currentUser.uid ? `${nameOf(s)} (me)` : nameOf(s)}
-              </option>
-            ))}
-          </select>
-        </label>
-        {forEveryone && (
-          <p className="hint">This creates a separate copy of this ticket on every student's board.</p>
-        )}
-
-        <label>
-          Due date
-          <input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} required />
-        </label>
 
         <div className="modal-actions">
           <button type="submit" disabled={saving || !canSubmit}>
